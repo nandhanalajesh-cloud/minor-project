@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 ULTIMATE CRUD PRO - Enterprise Edition 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'ULTIMATE CRUD Manager',
+        'short_name': 'CRUD Pro',
+        'start_url': '.',
+        'display': 'standalone',
+        'background_color': '#4278ea',
+        'theme_color': '#4278ea',
+        'icons': [{'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9Ijk2IiBmaWxsPSIjNDI3OGVhIi8+CjxwYXRoIGQ9Ik0xMjAgODRIMzJWNzZIMTIwVjgwSDBWNzZIMTIwVjgwWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTExMiA5Nkg4MFY5NEgxMTJWOjk2WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTgwIDEwOFYxMTZIMTMyVjEwOEMxMzIgMTA4IDEzMiAxMDggMTMyIDEwOFYyMDhIMThWMTIwSDgwVjEwOFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=', 'sizes': '192x192', 'type': 'image/svg+xml'}]
+    }">
+    <meta name="theme-color" content="#4278ea">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #4278ea 0%, #5b4de0 50%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --warning: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --info: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --bg: #f8fafc;
+            --card: rgba(255,255,255,0.95);
+            --glass: rgba(255,255,255,0.25);
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --shadow: 0 25px 50px rgba(0,0,0,0.15);
+            --shadow-hover: 0 35px 70px rgba(0,0,0,0.25);
+            --border: rgba(255,255,255,0.3);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f111a;
+            --card: rgba(30,41,59,0.95);
+            --glass: rgba(30,41,59,0.4);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 1.8rem;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .btn-primary { 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 12px 30px rgba(66,120,234,0.4);
+        }
+        .btn-success { 
+            background: var(--success); 
+            color: white; 
+            box-shadow: 0 12px 30px rgba(79,172,254,0.4);
+        }
+        .btn-danger { 
+            background: var(--danger); 
+            color: white; 
+            box-shadow: 0 12px 30px rgba(250,112,154,0.4);
+        }
+        .btn-warning { 
+            background: var(--warning); 
+            color: white; 
+            box-shadow: 0 12px 30px rgba(246,211,101,0.4);
+        }
+        .btn-info { 
+            background: var(--info); 
+            color: #1e293b;
+            box-shadow: 0 12px 30px rgba(168,237,234,0.4);
+        }
+        .btn-toggle { 
+            background: var(--secondary); 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:active { transform: translateY(-2px) scale(1.02); }
+
+        /* Stats Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover::before { transform: scaleX(1); }
+
+        .stat-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-total { background: var(--primary); }
+        .stat-active { background: var(--success); }
+        .stat-today { background: var(--warning); }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Forms */
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .form-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .form-card h3 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 1.5rem 1.2rem 1.5rem 4rem;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4278ea;
+            box-shadow: 0 0 0 4px rgba(66,120,234,0.15);
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.9);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1.8rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.8rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        tr {
+            cursor: grab;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        tr:hover {
+            background: rgba(66,120,234,0.08);
+            transform: scale(1.01);
+        }
+
+        tr.dragging {
+            opacity: 0.8;
+            transform: rotate(2deg) scale(1.03);
+            box-shadow: var(--shadow-hover);
+            z-index: 100;
+        }
+
+        tr.new-row {
+            background: linear-gradient(90deg, #e3f2fd, #bbdefb, #e3f2fd);
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(66,120,234,0.3); }
+            50% { box-shadow: 0 0 40px rgba(66,120,234,0.6); }
+        }
+
+        .action-btn {
+            padding: 0.75rem;
+            margin: 0 0.4rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active { background: rgba(79,172,254,0.2); color: #4facfe; }
+        .status-inactive { background: rgba(250,112,154,0.2); color: #fa709a; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(15px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card);
+            margin: 5% auto;
+            padding: 3.5rem;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: var(--shadow-hover);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .close {
+            float: right;
+            font-size: 2.8rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .close:hover { color: var(--danger); transform: rotate(90deg); }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .fab {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-primary { background: var(--primary); }
+        .fab-voice { 
+            background: var(--success); 
+            animation: pulse-mic 2s infinite;
+        }
+
+        .fab:hover { transform: scale(1.15); }
+
+        @keyframes pulse-mic {
+            0% { box-shadow: 0 0 0 0 rgba(79,172,254,0.7); }
+            70% { box-shadow: 0 0 0 25px rgba(79,172,254,0); }
+            100% { box-shadow: 0 0 0 0 rgba(79,172,254,0); }
+        }
+
+        .fab.listening { background: #ff6b6b; animation: pulse-mic 1s infinite; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .form-section { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .header h1 { font-size: 2.2rem; }
+            .form-card { padding: 2rem; }
+            th, td { padding: 1.2rem 1rem; font-size: 0.9rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .fab-container { bottom: 1.5rem; right: 1.5rem; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 3px;
+            animation: fall linear 4s infinite;
+        }
+
+        @keyframes fall {
+            to { 
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        [data-theme="dark"] .skeleton { background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <h1>
+                    <i class="fas fa-layer-group"></i>
+                    ULTIMATE CRUD PRO
+                </h1>
+                <div class="header-controls">
+                    <button onclick="app.exportData('csv')" class="btn btn-warning">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                    <button onclick="app.exportData('json')" class="btn btn-info">
+                        <i class="fas fa-file-code"></i> Export JSON
+                    </button>
+                    <button onclick="app.importData()" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Import
+                    </button>
+                    <button id="darkToggle" class="btn btn-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">
+                Enterprise-grade user management with real-time analytics and advanced features
+            </p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon stat-total">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" id="totalUsers">0</div>
+                <div style="color: var(--text-muted); font-weight: 500;">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-active">
+                    <i class="fas fa-circle-play"></i>
+                </div>
+                <div class="stat-number" id="activeUsers" style="background: var(--success); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0</div>
+                <div style="color: var(--text-muted); font-weight: 500;">Active Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-today">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-number" id="growthRate" style="background: var(--warning); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0%</div>
+                <div style="color: var(--text-muted); font-weight: 500;">Growth Rate</div>
+            </div>
+        </div>
+
+        <!-- Forms Section -->
+        <div class="form-section">
+            <div class="form-card">
+                <h3><i class="fas fa-user-plus"></i> Create New User</h3>
+                <form id="createForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-building"></i>
+                        <input type="text" id="company" placeholder="Company (Optional)">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-toggle-on"></i>
+                        <select id="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%; padding: 1.5rem;">
+                        <i class="fas fa-plus-circle"></i> Create User
+                    </button>
+                </form>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-search"></i> Advanced Search & Filter</h3>
+                <div class="input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search" placeholder="Search by name, email or company...">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button onclick="app.clearSearch()" class="btn" style="flex: 1; background: var(--text-muted); color: white;">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                    <button onclick="app.clearAllData()" class="btn btn-danger" style="flex: 1;">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                </div>
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--glass); border-radius: 16px;">
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">
+                        <i class="fas fa-info-circle"></i> Pro Tip: Drag rows to reorder, use voice search, export for backups
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-grip-vertical"></i></th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" title="Close">&times;</span>
+            <h3 style="margin-bottom: 2rem;"><i class="fas fa-edit"></i> Edit User Details</h3>
+            <form id="editForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="hidden" id="editId">
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-building"></i>
+                    <input type="text" id="editCompany">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-toggle-on"></i>
+                    <select id="editStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-save"></i> Update User
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button id="voiceBtn" class="fab fab-voice" title="Voice Search">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button onclick="app.showBulkActions()" class="fab fab-primary" title="Bulk Actions">
+            <i class="fas fa-layer-group"></i>
+        </button>
+    </div>
+
+    <script>
+        class UltimateCRUDPro {
+            constructor() {
+                this.data = JSON.parse(localStorage.getItem('ultimateCRUDPro')) || [];
+                this.selectedRows = new Set();
+                this.dragData = null;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.render();
+                this.registerPWA();
+                this.loadDemoData();
+            }
+
+            bindEvents() {
+                document.getElementById('createForm').addEventListener('submit', (e) => this.create(e));
+                document.getElementById('editForm').addEventListener('submit', (e) => this.update(e));
+                document.getElementById('search').addEventListener('input', debounce(() => this.render(), 300));
+                document.getElementById('darkToggle').addEventListener('click', this.toggleTheme);
+                document.querySelector('.close').addEventListener('click', () => this.closeModal());
+
+                // Drag & Drop
+                const tbody = document.getElementById('tableBody');
+                tbody.addEventListener('dragstart', (e) => this.handleDragStart(e));
+                tbody.addEventListener('dragover', (e) => this.handleDragOver(e));
+                tbody.addEventListener('drop', (e) => this.handleDrop(e));
+                tbody.addEventListener('dragend', () => this.handleDragEnd());
+
+                // Voice Recognition
+                this.initVoiceRecognition();
+            }
+
+            loadDemoData() {
+                if (this.data.length === 0) {
+                    const demoData = [
+                        {id: 1, name: 'John Doe', email: 'john@example.com', company: 'TechCorp', status: 'active', created: '2026-03-01', updated: '2026-03-15'},
+                        {id: 2, name: 'Jane Smith', email: 'jane@example.com', company: 'Innovate Inc', status: 'active', created: '2026-03-10', updated: '2026-03-14'},
+                        {id: 3, name: 'Bob Johnson', email: 'bob@example.com', company: 'FutureTech', status: 'inactive', created: '2026-02-28', updated: '2026-03-01'}
+                    ];
+                    this.data = demoData;
+                    this.save();
+                    this.render();
+                }
+            }
+
+            create(e) {
+                e.preventDefault();
+                const user = {
+                    id: Date.now(),
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value || 'N/A',
+                    status: document.getElementById('status').value,
+                    created: new Date().toLocaleDateString(),
+                    updated: new Date().toLocaleDateString()
+                };
+                
+                this.data.unshift(user);
+                this.save();
+                this.render();
+                e.target.reset();
+                this.showConfetti('success');
+                this.animateNewRow();
+            }
+
+            read(filter = '') {
+                return this.data.filter(user => {
+                    const matchesSearch = !filter || 
+                        user.name.toLowerCase().includes(filter.toLowerCase()) ||
+                        user.email.toLowerCase().includes(filter.toLowerCase()) ||
+                        user.company.toLowerCase().includes(filter.toLowerCase());
+                    return matchesSearch;
+                });
+            }
+
+            update(e) {
+                e.preventDefault();
+                const id = parseInt(document.getElementById('editId').value);
+                const user = this.data.find(u => u.id === id);
+                if (user) {
+                    user.name = document.getElementById('editName').value;
+                    user.email = document.getElementById('editEmail').value;
+                    user.company = document.getElementById('editCompany').value || 'N/A';
+                    user.status = document.getElementById('editStatus').value;
+                    user.updated = new Date().toLocaleDateString();
+                    this.save();
+                    this.render();
+                    this.closeModal();
+                    this.showConfetti();
+                }
+            }
+
+            delete(id) {
+                if (confirm('Delete this user? This action cannot be undone.')) {
+                    this.data = this.data.filter(user => user.id !== id);
+                    this.save();
+                    this.render();
+                }
+            }
+
+            edit(id) {
+                const user = this.data.find(u => u.id === id);
+                if (user) {
+                    document.getElementById('editId').value = user.id;
+                    document.getElementById('editName').value = user.name;
+                    document.getElementById('editEmail').value = user.email;
+                    document.getElementById('editCompany').value = user.company;
+                    document.getElementById('editStatus').value = user.status;
+                    document.getElementById('editModal').style.display = 'block';
+                }
+            }
+
+            closeModal() {
+                document.getElementById('editModal').style.display = 'none';
+            }
+
+            render() {
+                const filter = document.getElementById('search').value;
+                const tbody = document.getElementById('tableBody');
+                const filteredData = this.read(filter);
+                
+                tbody.innerHTML = filteredData.map((user, index) => `
+                    <tr draggable="true" data-id="${user.id}" data-index="${index}">
+                        <td><i class="fas fa-grip-vertical" style="opacity: 0.5;"></i></td>
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.company}</td>
+                        <td><span class="status-badge status-${user.status}">${user.status.toUpperCase()}</span></td>
+                        <td>${user.created}</td>
+                        <td>
+                            <button class="action-btn" style="background: var(--success);" onclick="app.edit(${user.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn" style="background: var(--danger);" onclick="app.delete(${user.id})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                this.updateStats();
+            }
+
+            updateStats() {
+                const total = this.data.length;
+                const activeToday = this.data.filter(u => 
+                    new Date(u.updated).toDateString() === new Date().toDateString()
+                ).length;
+                const growthRate = total > 0 ? ((this.data.filter(u => new Date(u.created) > new Date(Date.now() - 7*24*60*60*1000)).length / total) * 100).toFixed(1) : 0;
+                
+                document.getElementById('totalUsers').textContent = total;
+                document.getElementById('activeUsers').textContent = activeToday;
+                document.getElementById('growthRate').textContent = growthRate + '%';
+            }
+
+            save() {
+                localStorage.setItem('ultimateCRUDPro', JSON.stringify(this.data));
+            }
+
+            toggleTheme() {
+                const body = document.body;
+                const icon = document.querySelector('#darkToggle i');
+                body.dataset.theme = body.dataset.theme === 'dark' ? '' : 'dark';
+                icon.className = body.dataset.theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+
+            showConfetti(type = 'primary') {
+                const colors = type === 'success' ? 
+                    ['#4facfe', '#00f2fe', '#45b7d1', '#96ceb4'] : 
+                    ['#4278ea', '#5b4de0', '#764ba2', '#f093fb'];
+                
+                for (let i = 0; i < 80; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.cssText = `
+                        left: ${Math.random() * 100}vw;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        animation-delay: ${Math.random() * 0.5}s;
+                        animation-duration: ${3 + Math.random() * 2}s;
+                    `;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 6000);
+                }
+            }
+
+            animateNewRow() {
+                const firstRow = document.querySelector('#tableBody tr');
+                if (firstRow) {
+                    firstRow.classList.add('new-row');
+                    setTimeout(() => firstRow.classList.remove('new-row'), 5000);
+                }
+            }
+
+            // Drag & Drop
+            handleDragStart(e) {
+                this.dragData = e.target.closest('tr');
+                e.target.style.opacity = '0.5';
+            }
+
+            handleDragOver(e) {
+                e.preventDefault();
+                e.currentTarget.classList.add('drag-over');
+            }
+
+            handleDrop(e) {
+                e.preventDefault();
+                const dropTarget = e.target.closest('tr');
+                if (dropTarget && this.dragData !== dropTarget) {
+                    const dragIndex = parseInt(this.dragData.dataset.index);
+                    const dropIndex = parseInt(dropTarget.dataset.index);
+                    [this.data[dragIndex], this.data[dropIndex]] = [this.data[dropIndex], this.data[dragIndex]];
+                    this.save();
+                    this.render();
+                }
+                e.currentTarget.classList.remove('drag-over');
+            }
+
+            handleDragEnd() {
+                document.querySelectorAll('tr').forEach(tr => tr.style.opacity = '1');
+            }
+
+            // Voice Recognition
+            initVoiceRecognition() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    document.getElementById('voiceBtn').style.display = 'none';
+                    return;
+                }
+
+                const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => document.getElementById('voiceBtn').classList.add('listening');
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('search').value = transcript;
+                    this.render();
+                };
+                recognition.onend = () => document.getElementById('voiceBtn').classList.remove('listening');
+
+                document.getElementById('voiceBtn').addEventListener('click', () => recognition.start());
+            }
+
+            // Export/Import
+            exportData(format = 'csv') {
+                if (format === 'csv') {
+                    const csv = 'ID,Name,Email,Company,Status,Created,Updated\n' + 
+                        this.data.map(u => `${u.id},"${u.name}","${u.email}","${u.company}",${u.status},"${u.created}","${u.updated}"`).join('\n');
+                    this.downloadFile(csv, `users-${new Date().toISOString().split('T')[0]}.csv`, 'text/csv');
+                } else {
+                    const json = JSON.stringify(this.data, null, 2);
+                    this.downloadFile(json, `users-${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+                }
+            }
+
+            importData() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.csv,.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file.name.endsWith('.json')) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            try {
+                                const importedData = JSON.parse(event.target.result);
+                                this.data = [...importedData, ...this.data];
+                                this.save();
+                                this.render();
+                            } catch (err) {
+                                alert('Invalid JSON file');
+                            }
+                        };
+                        reader.readAsText(file);
+                    }
+                };
+                input.click();
+            }
+
+            downloadFile(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }
+
+            clearSearch() {
+                document.getElementById('search').value = '';
+                this.render();
+            }
+
+            clearAllData() {
+                if (confirm('⚠️ Delete ALL data? This cannot be undone!')) {
+                    this.data = [];
+                    this.save();
+                    this.render();
+                }
+            }
+
+            showBulkActions() {
+                alert('Bulk actions coming soon! Select multiple rows by clicking checkboxes.');
+            }
+
+            registerPWA() {
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                        self.addEventListener('install', e => {
+                            e.waitUntil(caches.open('crud-pro-v1').then(cache => 
+                                cache.addAll(['./'])
+                            ));
+                        });
+                        self.addEventListener('fetch', e => {
+                            e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+                        });
+                    `));
+                }
+            }
+        }
+
+        // Utility Functions
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Global app instance
+        const app = new UltimateCRUDPro();
+    </script>
+</body>
+</html>
